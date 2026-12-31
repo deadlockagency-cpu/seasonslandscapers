@@ -36,19 +36,19 @@ export default function Layout() {
           }}
           contact={[
             {
-              label: "Email us",
-              href: "#contact-visit-slab"
+              label: "seasonslandscapersinfo@gmail.com",
+              href: "mailto:seasonslandscapersinfo@gmail.com"
             },
             {
-              label: "Call us",
-              href: "#contact-visit-slab"
+              label: "+91 821-7777927",
+              href: "tel:+918217777927"
             },
             {
               label: "5929, Opp. Pushkarni School, Vijaynagar 2nd Stage, Mysuru, Karnataka 570017",
               href: "#contact-visit-slab"
             }
           ]}
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NXkQvzCzodOpCCunHriFsxMAuy/uploaded-1798646122825-kcoyq480.jpg"
+          logoSrc="/images/logo.png"
         />
       </header>
       <main className="flex-grow" data-button="pill" data-card="filled" data-pattern="contour">
@@ -56,8 +56,8 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterTabPanel
-          titleHeavy="Rooted in"
-          titleSerif="calm design."
+          titleHeavy="A legacy"
+          titleSerif="written in green."
           pagesTitle="Explore"
           pages={[
             {
@@ -69,8 +69,8 @@ export default function Layout() {
               href: "#projects"
             },
             {
-              label: "Maintenance",
-              href: "#services"
+              label: "Process",
+              href: "#process-two-voice-steps"
             },
             {
               label: "About",
@@ -84,23 +84,23 @@ export default function Layout() {
           socialsTitle="Studio & follow"
           socials={[
             {
-              label: "5929, Opp. Pushkarni School, Vijaynagar 2nd Stage, Mysuru, Karnataka 570017",
-              href: "#contact-visit-slab"
+              label: "+91 9900053707",
+              href: "tel:+919900053707"
             },
             {
-              label: "Mon–Sun, 8:00 AM – 9:00 PM",
-              href: "#contact-visit-slab"
+              label: "+91 821-7777927",
+              href: "tel:+918217777927"
+            },
+            {
+              label: "seasonslandscapersinfo@gmail.com",
+              href: "mailto:seasonslandscapersinfo@gmail.com"
             },
             {
               label: "Instagram",
-              href: "#"
-            },
-            {
-              label: "LinkedIn",
-              href: "#"
+              href: "https://www.instagram.com/seasonslandscapers/"
             }
           ]}
-          buttonText="Book a site visit"
+          buttonText="Begin your project"
           buttonHref="#contact-visit-slab"
           legal={[
             {
@@ -114,13 +114,9 @@ export default function Layout() {
             {
               label: "Terms & conditions",
               href: "#"
-            },
-            {
-              label: "Plant replacement guarantee",
-              href: "#services"
             }
           ]}
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NXkQvzCzodOpCCunHriFsxMAuy/uploaded-1798646122825-kcoyq480.jpg"
+          logoSrc="/images/logo.png"
         />
       </footer>
     </div>

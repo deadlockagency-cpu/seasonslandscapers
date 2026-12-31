@@ -833,6 +833,7 @@ const HeroLawnMower = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mowerRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion() ?? false;
   const [mowerSize, setMowerSize] = useState<{ width: number; height: number; anchorX: number; anchorY: number }>({
     width: 170,
@@ -871,6 +872,22 @@ const HeroLawnMower = ({
       const opacity = reduce ? 0 : clamp(1 - p / 0.055, 0, 1);
       hintEl.style.opacity = String(opacity);
       hintEl.style.transform = `translate3d(0, ${(1 - opacity) * 8}px, 0)`;
+    };
+
+    const applyCard = (mowP: number) => {
+      const cardEl = cardRef.current;
+      if (!cardEl) return;
+      if (reduce) {
+        cardEl.style.opacity = "1";
+        cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+        cardEl.style.pointerEvents = "auto";
+        return;
+      }
+      const t = clamp((mowP - 0.5) / 0.15, 0, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      cardEl.style.opacity = String(eased);
+      cardEl.style.transform = `translate3d(0, ${(1 - eased) * 24}px, 0) scale(${(0.97 + 0.03 * eased).toFixed(4)})`;
+      cardEl.style.pointerEvents = eased > 0.15 ? "auto" : "none";
     };
 
     const applyMower = (pose: Pose, mowP: number) => {
@@ -966,6 +983,7 @@ const HeroLawnMower = ({
       drawLawnFrame(ctx, textures, width, height, dpr, lanes, pose, mowP, clippings, finished);
       applyMower(pose, mowP);
       applyHint(scrollProgress);
+      applyCard(mowP);
 
       // Keep looping only while clipping particles are still alive; idle at 0% CPU when stopped.
       if (clippings.length > 0) {
@@ -1123,7 +1141,11 @@ const HeroLawnMower = ({
         <div className="pointer-events-none relative z-20 flex h-full w-full flex-col items-center justify-between gap-[clamp(0.75rem,2svh,1.5rem)] px-[var(--gutter)] pb-[clamp(0.85rem,2.4svh,1.75rem)] pt-[clamp(4.75rem,10svh,6.5rem)]">
           <div aria-hidden="true" className="min-h-0 flex-1" />
 
-          <div className="pointer-events-auto mx-auto flex w-full max-w-[min(100%,54rem)] shrink-0 flex-col items-center rounded-[var(--radius-card)] bg-background/80 px-[clamp(1.25rem,3.6vw,3.25rem)] py-[clamp(1.15rem,3.2vw,2.75rem)] text-center shadow-[0_1.5rem_3.5rem_-1rem_color-mix(in_srgb,var(--foreground)_26%,transparent),inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_10%,transparent)] backdrop-blur-md">
+          <div
+            ref={cardRef}
+            style={reduce ? undefined : { opacity: 0, pointerEvents: "none" }}
+            className="mx-auto flex w-full max-w-[min(100%,54rem)] shrink-0 flex-col items-center px-[clamp(1rem,3vw,2rem)] py-[clamp(0.75rem,2vw,1.5rem)] text-center text-[#f6f4ef] [text-shadow:0_2px_20px_rgba(12,24,14,0.65)] will-change-[opacity,transform]"
+          >
             {eyebrow && (
               <ColorBlockReveal
                 flow
@@ -1133,7 +1155,7 @@ const HeroLawnMower = ({
                 inViewMargin="0px"
                 className="mb-[clamp(0.65rem,1.4vw,1.1rem)] w-fit max-w-full"
               >
-                <p className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-muted-foreground">
+                <p className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-[#f6f4ef]/85">
                   {eyebrow}
                 </p>
               </ColorBlockReveal>
@@ -1162,7 +1184,7 @@ const HeroLawnMower = ({
                   <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary" />
                 )}
                 {secondaryButton && (
-                  <CharacterStaggerButton unstyled text={secondaryButton.text} href={secondaryButton.href} className="btn-secondary bg-background/45" />
+                  <CharacterStaggerButton unstyled text={secondaryButton.text} href={secondaryButton.href} className="btn-secondary bg-black/25 text-[#f6f4ef] backdrop-blur-sm" />
                 )}
               </motion.div>
             )}

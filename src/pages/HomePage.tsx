@@ -4,6 +4,7 @@ import StickyServiceWipes from "@/components/sections/features/StickyServiceWipe
 import ProjectsExpandingPanels from "@/components/sections/gallery/ProjectsExpandingPanels";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
+import TeamAtelierCards from "@/components/sections/team/TeamAtelierCards";
 import ContactVisitSlab from "@/components/sections/contact/ContactVisitSlab";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
 import LoaderMonogramDrawMedia from "@/components/loaders/LoaderMonogramDrawMedia";
@@ -23,18 +24,18 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroLawnMower" data-webild-section-id="HeroLawnMower-1" data-section="hero" data-scene>
         <HeroLawnMower
           introDelay={2.4}
-          eyebrow="Garden studio, Mysuru & Bengaluru"
-          title="Seasons Landscapers"
-          serifTitle="Living architecture, every season"
+          eyebrow="SeasonsLandscapers · Landscape Design"
+          title="Landscapes that breathe"
+          serifTitle="gardens that endure."
           primaryButton={{
-            text: "Schedule consultation",
+            text: "Begin your project",
             href: "#contact-visit-slab"
           }}
           secondaryButton={{
             text: "Explore services",
             href: "#services"
           }}
-          tagline="For others, a garden is an afterthought · For us, it is living architecture"
+          tagline="A boutique design–build studio shaping private estates, architectural gardens, and contemplative outdoor environments"
           ariaLabel="Seasons Landscapers introduction"
           desktopLanes={6}
           mobileLanes={4}
@@ -45,21 +46,21 @@ export default function HomePage() {
 
       <div id="metrics-signature-count" data-webild-section="MetricsSignatureCount" data-webild-section-id="MetricsSignatureCount-1" data-section="metrics-signature-count">
         <MetricsSignatureCount
-          title="Observe, nurture,"
-          serifTitle="thrive."
-          description="Three pillars guide every garden we design, install, and maintain across southern Karnataka."
+          title="A complete"
+          serifTitle="design–build studio."
+          description="Six disciplines under one roof, so every leaf, stone, and lumen of light answers to a single curatorial vision."
           items={[
             {
-              value: 5,
-              label: "Years of craft since 2021"
+              value: 22,
+              label: "Landscape architects, horticulturists, masons & arborists"
             },
             {
-              value: 1,
-              label: "Dasara Garden Competition 2024 Winner"
+              value: 12,
+              label: "Private commissions accepted each year"
             },
             {
-              value: 2,
-              label: "Cities served: Mysuru & Bengaluru"
+              value: 6,
+              label: "Design–build disciplines under one roof"
             }
           ]}
         />
@@ -67,111 +68,115 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="StickyServiceWipes" data-webild-section-id="StickyServiceWipes-1" data-section="services" data-scene>
         <StickyServiceWipes
-          ariaLabel="Landscape designs and care plans"
+          ariaLabel="Our craft and services"
           items={[
             {
-              eyebrow: "Landscape design",
-              serif: "Lush",
-              title: "Softscape",
-              description: "Grading, Mexican carpet grass, border planting, and smart automated sprinklers.",
-              imageSrc: "https://img.b2bpic.net/free-photo/workers-monitor-growth-development-succulents-green-house_158595-7072.jpg?_wi=1",
-              imageAlt: "Workers monitor the growth and development of succulents at green house",
+              eyebrow: "Our craft",
+              serif: "Landscape",
+              title: "Architecture",
+              description: "Master planning, grading, and planting design for residential estates and private retreats.",
+              points: [
+                "Slope, drainage & sun-path mapping",
+                "Soil structure & views",
+                "Circulation & planting balance",
+                "Long-term seasonal maturity"
+              ],
+              imageSrc: "/images/service-landscape.jpeg",
+              imageAlt: "Landscape Architecture master planning and planting design",
               primaryButton: {
-                text: "Book a site visit",
+                text: "Begin your project",
                 href: "#contact-visit-slab"
               }
             },
             {
-              eyebrow: "Landscape design",
-              serif: "Calm",
-              title: "Terraces",
-              description: "Lightweight FRP planters, architectural foliage, river pebbles, and built-in seating.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-potted-plants-greenhouse_23-2147918492.jpg?_wi=1",
-              imageAlt: "Woman holding potted plants in greenhouse",
-              primaryButton: {
-                text: "Book a site visit",
-                href: "#contact-visit-slab"
-              }
-            },
-            {
-              eyebrow: "Landscape design",
+              eyebrow: "Our craft",
               serif: "Living",
-              title: "Walls",
-              description: "Rust-proof MS frames, dense air-purifying plants, soilless mix, and drip irrigation.",
-              imageSrc: "https://img.b2bpic.net/free-photo/healthy-lifestyle-sustained-home_23-2149362443.jpg?_wi=1",
-              imageAlt: "Healthy lifestyle sustained at home",
+              title: "Bio Pool",
+              description: "Natural swimming pools and living water systems filtered through plants, stone, and balanced ecology.",
+              points: [
+                "Planted regeneration zones",
+                "Biological filtration ecology",
+                "Natural stone edges",
+                "Calm year-round water clarity"
+              ],
+              imageSrc: "/images/service-biopool.jpeg",
+              imageAlt: "Natural Bio Pool with stone edges and living plants",
               primaryButton: {
-                text: "Book a site visit",
+                text: "Begin your project",
                 href: "#contact-visit-slab"
               }
             },
             {
-              eyebrow: "Landscape design",
-              serif: "Custom",
-              title: "Hardscape",
-              description: "Stone pathways, custom planters, waterfalls, indoor plant styling, and dusk lighting.",
-              imageSrc: "https://img.b2bpic.net/free-photo/person-transplanting-plants-new-pots_23-2149384673.jpg?_wi=1",
-              imageAlt: "Person transplanting plants in new pots",
+              eyebrow: "Our craft",
+              serif: "Outdoor",
+              title: "Living",
+              description: "Pergolas, fire elements, and summer kitchens — rooms without ceilings, made for slow evenings.",
+              points: [
+                "Custom pergolas & shade",
+                "Fire elements & lounges",
+                "Dining terraces & kitchens",
+                "Seamless home extension"
+              ],
+              imageSrc: "/images/service-outdoor.jpeg",
+              imageAlt: "Outdoor living terrace and pergola lounge",
               primaryButton: {
-                text: "Book a site visit",
+                text: "Begin your project",
                 href: "#contact-visit-slab"
               }
             },
             {
-              eyebrow: "Care plan",
-              title: "Balcony & Potted",
+              eyebrow: "Our craft",
+              serif: "Architectural",
+              title: "Lighting",
+              description: "Layered, low-voltage moonlight schemes that turn gardens into nocturnal sculpture.",
+              points: [
+                "Tree canopy uplighting",
+                "Pathway & step safety",
+                "Water reflection accents",
+                "Glare-free low-voltage warmth"
+              ],
+              imageSrc: "/images/service-lighting.jpeg",
+              imageAlt: "Architectural garden lighting at dusk",
+              primaryButton: {
+                text: "Begin your project",
+                href: "#contact-visit-slab"
+              }
+            },
+            {
+              eyebrow: "Stewardship",
+              title: "Estate Maintenance",
               price: "From ₹2,500/mo",
-              period: "Weekly care",
-              description: "Weekly visits covering up to 25 pots.",
+              period: "Year-round care",
+              description: "Year-round horticultural stewardship by a dedicated team of arborists and gardeners.",
               points: [
-                "Weekly nutrition care",
-                "Organic pest care",
-                "Pruning and pot cleaning",
+                "Seasonal pruning & editing",
+                "Soil health & organic care",
+                "Irrigation & lawn management",
                 "Plant replacement guarantee"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/vibrant-zinnia-flowers-terracotta-pot-balcony_23-2152013863.jpg?_wi=1",
-              imageAlt: "lush potted plants on sunlit balcony",
+              imageSrc: "/images/service-maintenance.jpeg",
+              imageAlt: "Dedicated estate garden maintenance and pruning",
               primaryButton: {
                 text: "Start care plan",
                 href: "#contact-visit-slab"
               }
             },
             {
-              eyebrow: "Care plan",
-              badge: "Most chosen",
-              title: "Villa & Lawn",
-              price: "From ₹6,500/mo",
-              period: "Weekly team care",
-              description: "Weekly 2-person team for full home gardens.",
+              eyebrow: "Smart systems",
+              title: "Plant Automation",
+              price: "Custom",
+              period: "Precision control",
+              description: "Smart irrigation, misting, and plant-care systems that keep gardens healthy with precise control.",
               points: [
-                "Mowing and pruning",
-                "Soil aeration",
-                "Green waste removal",
-                "Plant replacement guarantee"
+                "Smart irrigation zones",
+                "Soil-moisture sensing",
+                "Timed misting & pump control",
+                "Seasonal weather schedules"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-shot-public-park-toowoomba-queensland-australia_181624-15191.jpg?_wi=1",
-              imageAlt: "manicured lawn with stone garden path",
+              imageSrc: "/images/service-automation.jpeg",
+              imageAlt: "Automated smart garden irrigation and misting",
               primaryButton: {
-                text: "Start care plan",
-                href: "#contact-visit-slab"
-              }
-            },
-            {
-              eyebrow: "Care plan",
-              title: "Vertical Garden",
-              price: "₹30–₹50/sq.ft/mo",
-              period: "Scheduled care",
-              description: "Scheduled audits for living walls and bio-walls.",
-              points: [
-                "Drip line audits",
-                "Timer calibration",
-                "Pruning and gap-fills",
-                "Plant replacement guarantee"
-              ],
-              imageSrc: "https://img.b2bpic.net/free-photo/hedge-texture_23-2147625853.jpg?_wi=1",
-              imageAlt: "indoor vertical plant wall with foliage",
-              primaryButton: {
-                text: "Start care plan",
+                text: "Book a site visit",
                 href: "#contact-visit-slab"
               }
             }
@@ -186,50 +191,74 @@ export default function HomePage() {
           ariaLabel="Project showcase"
           items={[
             {
-              eyebrow: "Landscape design",
-              serif: "Lush",
-              title: "Softscape",
-              description: "Grading, Mexican carpet grass, border planting, and smart automated sprinklers.",
-              imageSrc: "https://img.b2bpic.net/free-photo/workers-monitor-growth-development-succulents-green-house_158595-7072.jpg?_wi=2",
-              imageAlt: "Workers monitor the growth and development of succulents at green house",
+              eyebrow: "Featured Estate · 2024",
+              serif: "Layered",
+              title: "Atmosphere",
+              description: "A layered indoor-outdoor planting story with sculptural greens, soft light, and intimate garden views.",
+              imageSrc: "/images/project-atmosphere.jpg",
+              imageAlt: "Atmosphere estate landscape project",
               link: {
-                text: "Book a site visit",
+                text: "Begin your project",
                 href: "#contact-visit-slab"
               }
             },
             {
-              eyebrow: "Landscape design",
-              serif: "Calm",
-              title: "Terraces",
-              description: "Lightweight FRP planters, architectural foliage, river pebbles, and built-in seating.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-holding-potted-plants-greenhouse_23-2147918492.jpg?_wi=2",
-              imageAlt: "Woman holding potted plants in greenhouse",
+              eyebrow: "Campus Landscape · 2026",
+              serif: "Indus",
+              title: "International Schools",
+              description: "A campus landscape shaped for daily student life, shaded movement, and a polished institutional arrival.",
+              imageSrc: "/images/project-indus.jpg",
+              imageAlt: "Indus International Schools campus landscape",
               link: {
-                text: "Book a site visit",
+                text: "Begin your project",
                 href: "#contact-visit-slab"
               }
             },
             {
-              eyebrow: "Landscape design",
-              serif: "Living",
-              title: "Walls",
-              description: "Rust-proof MS frames, dense air-purifying plants, soilless mix, and drip irrigation.",
-              imageSrc: "https://img.b2bpic.net/free-photo/healthy-lifestyle-sustained-home_23-2149362443.jpg?_wi=2",
-              imageAlt: "Healthy lifestyle sustained at home",
+              eyebrow: "Structured Calm · 2025",
+              serif: "Garden",
+              title: "Sankalp",
+              description: "A thoughtfully organized garden project focused on clean circulation, healthy planting, and long-term care.",
+              imageSrc: "/images/project-sankalp.jpg",
+              imageAlt: "Sankalp residential garden project",
               link: {
-                text: "Book a site visit",
+                text: "Begin your project",
                 href: "#contact-visit-slab"
               }
             },
             {
-              eyebrow: "Landscape design",
-              serif: "Custom",
-              title: "Hardscape",
-              description: "Stone pathways, custom planters, waterfalls, indoor plant styling, and dusk lighting.",
-              imageSrc: "https://img.b2bpic.net/free-photo/person-transplanting-plants-new-pots_23-2149384673.jpg?_wi=2",
-              imageAlt: "Person transplanting plants in new pots",
+              eyebrow: "Hospitality Landscape · 2025",
+              serif: "Arrival",
+              title: "Pelicanpub",
+              description: "A character-rich landscape with generous planting, warm gathering spaces, and a memorable arrival experience.",
+              imageSrc: "/images/project-pelicanpub.jpg",
+              imageAlt: "Pelicanpub hospitality landscape",
               link: {
-                text: "Book a site visit",
+                text: "Begin your project",
+                href: "#contact-visit-slab"
+              }
+            },
+            {
+              eyebrow: "Garden Rhythm · 2023",
+              serif: "Graceful",
+              title: "Grandserene",
+              description: "A graceful landscape setting with strong garden rhythm, mature planting character, and quiet architectural balance.",
+              imageSrc: "/images/project-grandserene.jpg",
+              imageAlt: "Grandserene landscape project",
+              link: {
+                text: "Begin your project",
+                href: "#contact-visit-slab"
+              }
+            },
+            {
+              eyebrow: "Outdoor Living · 2024",
+              serif: "Vibrant",
+              title: "Sapa",
+              description: "A vibrant landscape with layered plant palettes, garden detail, and a strong connection to outdoor living.",
+              imageSrc: "/images/project-sapa.jpg",
+              imageAlt: "Sapa outdoor living landscape",
+              link: {
+                text: "Begin your project",
                 href: "#contact-visit-slab"
               }
             }
@@ -265,38 +294,68 @@ export default function HomePage() {
       <div id="about" data-webild-section="AboutTwoVoiceStatement" data-webild-section-id="AboutTwoVoiceStatement-1" data-section="about">
         <AboutTwoVoiceStatement
           monogram="SL"
-          label="Where we began"
-          text="Rooted in a mother's terrace, we unite patient horticulture with smart irrigation."
+          label="The studio"
+          text="Patience is our first material — every garden begins with a year of observation."
           serifWords={[
-            "terrace",
-            "horticulture",
-            "irrigation"
+            "Patience",
+            "material",
+            "observation"
+          ]}
+        />
+      </div>
+
+      <div id="team" data-webild-section="TeamAtelierCards" data-webild-section-id="TeamAtelierCards-1" data-section="team">
+        <TeamAtelierCards
+          eyebrow="The atelier"
+          heavyTitle="People who tend"
+          serifTitle="the work."
+          description="Our founders and plant stylists guide every commission from first soil survey through years of stewardship."
+          items={[
+            {
+              name: "Clifford Prasad",
+              role: "Founder",
+              imageSrc: "/images/team-clifford.png",
+              imageAlt: "Clifford Prasad — Founder of Seasons Landscapers"
+            },
+            {
+              name: "Sharon Prasad",
+              role: "Plant Stylist",
+              imageSrc: "/images/team-sharon.png",
+              imageAlt: "Sharon Prasad — Plant Stylist at Seasons Landscapers"
+            },
+            {
+              name: "Kevin Prasad",
+              role: "Founder",
+              imageSrc: "/images/team-kevin.jpg",
+              imageAlt: "Kevin Prasad — Founder of Seasons Landscapers"
+            }
           ]}
         />
       </div>
 
       <div id="contact-visit-slab" data-webild-section="ContactVisitSlab" data-webild-section-id="ContactVisitSlab-1" data-section="contact-visit-slab">
         <ContactVisitSlab
-          title="Book a"
-          serifTitle="site visit"
+          title="Tell us about"
+          serifTitle="your land."
+          description="We accept a small number of new commissions each season. Share a few details and a partner will reach out within 48 hours."
           openTitle="Mysuru studio hours"
           findLabel="Find us"
-          callLabel="Call"
-          writeLabel="Email us"
-          imageAlt="Flowers"
+          callLabel="Direct"
+          writeLabel="Inquiries"
+          imageAlt="Seasons Landscapers garden studio"
           nameLabel="Your name"
           emailLabel="Email address"
           dayLabel="Preferred day"
           timeLabel="Preferred time"
-          messageLabel="Location & space details"
-          submitText="Request site visit"
-          sentText="Request sent, we'll confirm"
+          messageLabel="Location & project scope"
+          submitText="Request consultation"
+          sentText="Inquiry sent, we'll be in touch soon"
           sendingText="Sending request..."
           errorText="Could not send, please try again"
-          imageSrc="https://img.b2bpic.net/free-photo/flowers_23-2148013381.jpg"
+          imageSrc="/images/studio-about.jpg"
           address="5929, Opp. Pushkarni School, Vijaynagar 2nd Stage, Mysuru, Karnataka 570017"
-          phone=""
-          email=""
+          phone="+91 821-7777927"
+          email="seasonslandscapersinfo@gmail.com"
           hours={[
             {
               day: "Mon–Sun",

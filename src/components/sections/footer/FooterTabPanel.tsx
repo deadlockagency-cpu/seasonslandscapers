@@ -81,29 +81,29 @@ const FooterTabPanel = ({
     );
 
   return (
-    <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative bg-secondary px-[0.8125rem] pb-[0.8125rem] pt-[clamp(1rem,3vw,2.5rem)] text-secondary-foreground", className)}>
-      <div className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-background text-foreground shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_8%,transparent)]">
+    <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative bg-secondary p-0 text-secondary-foreground", className)}>
+      <div className="relative isolate flex min-h-svh flex-col justify-between overflow-hidden rounded-none bg-background text-foreground">
         <WindGrassBackground
           decorative
           tone="light"
-          colors={["#608454", "#98bc7e", "#eef4d6"]}
+          colors={["#2d7a31", "#5eb847", "#b8e986"]}
           haze="#f6f4ef"
           className="pointer-events-none absolute inset-0 h-full w-full bg-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--background)_92%,transparent)_0%,color-mix(in_srgb,var(--background)_78%,transparent)_38%,color-mix(in_srgb,var(--background)_40%,transparent)_62%,color-mix(in_srgb,var(--background)_8%,transparent)_84%,color-mix(in_srgb,var(--background)_58%,transparent)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--background)_72%,transparent)_0%,color-mix(in_srgb,var(--background)_42%,transparent)_38%,color-mix(in_srgb,var(--background)_14%,transparent)_70%,transparent_100%)]"
         />
-        <div className="relative z-10 overflow-hidden pb-[clamp(5.25rem,9vw,7rem)] text-foreground">
-          <div className="relative mx-auto flex w-[var(--container)] flex-col items-center pt-[clamp(3.5rem,8vw,6rem)]">
+        <div className="relative z-10 flex flex-1 flex-col justify-center overflow-hidden pb-[clamp(4.25rem,6svh,5.25rem)] text-foreground">
+          <div className="relative mx-auto flex w-[var(--container)] flex-col items-center pt-[clamp(2rem,4svh,3.5rem)]">
             <div className="flex flex-col items-center">
               {logoSrc ? (
-                <img src={logoSrc} alt={brand ?? ""} loading="lazy" decoding="async" className="mb-[clamp(1.25rem,2.5vw,2rem)] block h-[2.5rem] w-auto max-w-[14rem] rounded-[var(--radius-image)] object-contain" />
+                <img src={logoSrc} alt={brand ?? ""} loading="lazy" decoding="async" className="mb-[clamp(0.75rem,1.8svh,1.25rem)] block h-[clamp(3.5rem,5vw,4.75rem)] w-auto max-w-[20rem] rounded-[var(--radius-image)] object-contain" />
               ) : (
-                brand && <p className="mb-[clamp(1.25rem,2.5vw,2rem)] text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-foreground/75">{brand}</p>
+                brand && <p className="mb-[clamp(0.75rem,1.8svh,1.25rem)] text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-foreground/75">{brand}</p>
               )}
               <JetexTitle heavy={titleHeavy} serif={titleSerif} align="center" className="text-[length:var(--text-display)]" />
-              <svg aria-hidden viewBox="0 0 300 100" className="pointer-events-none mt-[clamp(0.5rem,1.5vw,1rem)] w-[clamp(8rem,16vw,13rem)] text-foreground" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden viewBox="0 0 300 100" className="pointer-events-none mt-[clamp(0.5rem,1.2svh,0.85rem)] w-[clamp(7.5rem,14vw,11.5rem)] text-foreground" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <motion.path
                   d={signaturePath}
                   initial={reduce ? false : { pathLength: 0 }}
@@ -116,10 +116,10 @@ const FooterTabPanel = ({
 
             <div
               className={cn(
-                "relative mt-[clamp(2rem,4.5vw,3.25rem)] grid w-full gap-x-[clamp(2rem,6vw,6rem)] gap-y-[clamp(2rem,5vw,3rem)]",
+                "relative mt-[clamp(1.5rem,3svh,2.5rem)] grid w-full gap-x-[clamp(2rem,6vw,6rem)] gap-y-[clamp(1.5rem,4vw,2.5rem)]",
                 imageSrc
                   ? "grid-cols-2 items-end lg:grid-cols-[1fr_minmax(0,26rem)_1fr]"
-                  : "max-w-[56rem] grid-cols-1 items-start pb-[clamp(1.5rem,3vw,2.5rem)] sm:grid-cols-2",
+                  : "max-w-[56rem] grid-cols-1 items-start pb-[clamp(0.5rem,1.5svh,1rem)] sm:grid-cols-2",
               )}
             >
               {linkList(pagesTitle, pages, imageSrc ? "lg:mb-[clamp(6rem,12vw,10rem)]" : "")}
@@ -138,7 +138,7 @@ const FooterTabPanel = ({
           </div>
 
           {buttonText && (
-            <div className="absolute inset-x-0 bottom-[clamp(1.25rem,2.6vw,2rem)] z-20 flex justify-center">
+            <div className="absolute inset-x-0 bottom-[clamp(0.75rem,2svh,1.5rem)] z-20 flex justify-center">
               <a href={buttonHref} className="btn-primary shadow-[0_0.75rem_2rem_color-mix(in_srgb,var(--primary)_28%,transparent)]">
                 <p className="btn-label">{buttonText}</p>
                 <svg aria-hidden viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -149,7 +149,7 @@ const FooterTabPanel = ({
           )}
         </div>
         {legal.length > 0 && (
-          <div className="relative z-10 flex justify-center px-[clamp(1rem,2.5vw,2rem)] pb-[clamp(1rem,2.5vw,1.75rem)] lg:justify-end">
+          <div className="relative z-10 flex justify-center px-[clamp(1rem,2.5vw,2rem)] pb-[clamp(0.75rem,1.8vw,1.25rem)] lg:justify-end">
             <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-full bg-background/70 px-4 py-1.5 backdrop-blur-sm">
               {legal.map((link, index) => (
                 <li key={index}>

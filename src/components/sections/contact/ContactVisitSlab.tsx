@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -69,6 +69,7 @@ const ContactVisitSlab = ({
   const form = useSiteForm();
   const uid = useId();
   const [minDay] = useState(todayKey);
+  const [mailtoHref, setMailtoHref] = useState("");
   const rows = filledHours(hours);
   const ways = [
     { label: findLabel, value: address, href: directionsHref(address), external: true },
@@ -96,7 +97,26 @@ const ContactVisitSlab = ({
             {description && <p className="max-w-[24rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.4] text-secondary-foreground/75">{description}</p>}
           </div>
           <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="min-w-0 self-start rounded-[var(--radius-card)]" contentClassName="rounded-[var(--radius-card)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_18%,transparent)]">
-            <form onSubmit={form.onSubmit} className="grid grid-cols-1 gap-x-[clamp(1.25rem,2.4vw,2rem)] gap-y-[clamp(1.25rem,2.2vw,1.75rem)] p-[clamp(1.25rem,3vw,2.5rem)] sm:grid-cols-2">
+            <form
+              onSubmit={(e: FormEvent<HTMLFormElement>) => {
+                if (email.trim()) {
+                  const data = new FormData(e.currentTarget);
+                  const subject = `Site visit request from ${String(data.get("name") ?? "").trim() || "Website visitor"}`;
+                  const body = [
+                    `Name: ${String(data.get("name") ?? "").trim()}`,
+                    `Email: ${String(data.get("email") ?? "").trim()}`,
+                    askTime ? `Preferred day: ${String(data.get("day") ?? "").trim()}` : "",
+                    askTime ? `Preferred time: ${String(data.get("time") ?? "").trim()}` : "",
+                    `Details: ${String(data.get("message") ?? "").trim()}`,
+                  ]
+                    .filter(Boolean)
+                    .join("\n");
+                  setMailtoHref(`mailto:${email.trim()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+                }
+                form.onSubmit(e);
+              }}
+              className="grid grid-cols-1 gap-x-[clamp(1.25rem,2.4vw,2rem)] gap-y-[clamp(1.25rem,2.2vw,1.75rem)] p-[clamp(1.25rem,3vw,2.5rem)] sm:grid-cols-2"
+            >
               {form.honeypot}
               <div className="flex min-w-0 flex-col gap-1">
                 <label htmlFor={`${uid}-name`} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{nameLabel}</label>
@@ -122,10 +142,15 @@ const ContactVisitSlab = ({
                 <label htmlFor={`${uid}-message`} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{messageLabel}</label>
                 <textarea id={`${uid}-message`} name="message" required={!askTime} rows={askTime ? 2 : 3} className="w-full min-w-0 resize-none border-0 border-b border-secondary-foreground/35 bg-transparent py-2 text-[length:var(--text-body-lg)] leading-[1.45] outline-none transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground" />
               </div>
-              <div className="pt-1 sm:col-span-2">
+              <div className="flex flex-wrap items-center gap-4 pt-1 sm:col-span-2">
                 <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-12 w-full max-w-full whitespace-normal disabled:cursor-default sm:w-auto">
                   <p className="btn-label">{form.sent ? sentText : form.sending ? sendingText : form.failed ? errorText : submitText}</p>
                 </button>
+                {form.failed && mailtoHref && (
+                  <a href={mailtoHref} className="btn-secondary min-h-12 w-full sm:w-auto">
+                    <p className="btn-label">Send via email instead</p>
+                  </a>
+                )}
                 <p role="status" className="sr-only">{form.sent ? sentText : form.failed ? errorText : ""}</p>
               </div>
             </form>
